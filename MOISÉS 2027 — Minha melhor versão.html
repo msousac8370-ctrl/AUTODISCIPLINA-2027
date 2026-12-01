@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOISÉS 2027 — Minha melhor versão</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#09090B;--card:#18181B;--gold:#D4AF37;--tx:#FAFAFA;--mut:#9a9aa3;--ok:#22C55E;--bad:#EF4444;--ln:#2a2a2f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#FAFAFA;--card:#fff;--tx:#09090B;--mut:#6b6b73;--ln:#e4e4e7}}
+:root[data-theme=light]{--bg:#FAFAFA;--card:#fff;--tx:#09090B;--mut:#6b6b73;--ln:#e4e4e7}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Manrope,system-ui,sans-serif;padding-bottom:84px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;font-weight:800;margin:0 0 2px}h2{font-size:18px;margin:20px 0 8px}h3{margin:0 0 6px;font-size:16px}
+.mut{color:var(--mut)}.gold{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0}
+.big{font-size:64px;font-weight:800;line-height:1;color:var(--gold);letter-spacing:-2px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid .card{margin:0}
+.num{font-size:24px;font-weight:800}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:40px}
+button.pri{background:var(--gold);color:#09090B;border-color:var(--gold);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select,textarea{background:transparent;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row .grow{flex:1 1 140px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{border:0;background:none;color:var(--mut);padding:8px 10px;font-size:13px;font-weight:600}nav button.on{color:var(--gold)}
+nav::before{content:"";position:absolute;inset:0 0 auto}
+.timer{font-size:56px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.orb{width:150px;height:150px;border-radius:50%;margin:10px auto;border:3px solid var(--gold);background:rgba(212,175,55,.12);transition:transform 1s linear;display:grid;place-items:center;font-weight:800;font-size:30px}
+.chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--gold);background:none;padding:0;min-height:0}.chk.on{background:var(--ok);border-color:var(--ok)}
+.step{display:flex;gap:4px;margin:8px 0}.step i{flex:1;height:6px;border-radius:4px;background:var(--ln)}.step i.d{background:var(--ok)}.step i.c{background:var(--gold)}
+.del{color:var(--bad);border:0;background:none;padding:4px 8px;min-height:0}
+main{max-width:1100px}
+.hd{display:flex;align-items:center;gap:10px;padding:4px 0 8px}
+.logo{font-weight:800;font-size:20px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--mut);font-weight:600}
+.av{display:grid;place-items:center;border-radius:50%;border:3px solid var(--gold);overflow:hidden;cursor:pointer;background:var(--card);font-weight:800;color:var(--gold);flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,var(--card),rgba(212,175,55,.14));border-color:rgba(212,175,55,.4)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:10px}.cols .card{margin:0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}.st .card{margin:0}
+.strip{display:flex;overflow-x:auto;gap:6px;padding:6px 0}.strip div{flex:0 0 78px;text-align:center;font-size:12px;border:1px solid var(--ln);border-radius:10px;padding:6px 2px}.strip b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ln);margin:0 auto 4px}.strip .c{border-color:var(--gold)}.strip .c b{background:var(--gold);color:#09090B}
+.lk{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left}
+.ri{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:10px;padding:6px 10px;margin:6px 0}.ri.g{border-color:var(--gold)}
+nav button{padding:8px 4px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.orb{transition:none}}
+</style></head><body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const TZ='America/Belem';
+const todayKey=(d=new Date())=>new Intl.DateTimeFormat('sv-SE',{timeZone:TZ}).format(d);
+const KEY='moises2027.v1';
+const DEF={habits:[{id:1,n:'Devocional e Oração',m:30,log:{}},{id:2,n:'Academia de Oratória',m:30,log:{}},{id:3,n:'Leitura e Conhecimento',m:30,log:{}},{id:4,n:'Desenvolvimento Profissional',m:60,log:{}},{id:5,n:'Produção de Conteúdo',m:60,log:{}},{id:6,n:'Atividade Física / Saúde',m:30,log:{}}],
+goals:[{id:1,n:'Horas de treinamento de oratória',u:'h',t:182.5,v:0,auto:'h'},{id:2,n:'Dias de acompanhamento pessoal',u:'dias',t:365,v:0,auto:'d'},{id:3,n:'Livros lidos',u:'livros',t:12,v:0},{id:4,n:'Conteúdos publicados',u:'posts',t:156,v:0},{id:5,n:'Avaliações semanais',u:'aval.',t:52,v:0},{id:6,n:'Gravações de prática',u:'grav.',t:365,v:0}],
+sessions:[],day:{},notes:{}};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.v2){S.habits=structuredClone(DEF.habits);S.v2=1;S.books=S.books||[];S.proj=S.proj||{};S.areas=S.areas||{};save()}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const TOPICS=["Quem é Moisés Costa?","Minha trajetória pessoal e profissional","Meu propósito de vida","Minhas habilidades e competências","Minha visão de futuro","A importância da proteção familiar","Como explicar seguro de vida","Planejamento financeiro","Proteção patrimonial","Planejamento sucessório","Diagnóstico empresarial","Posicionamento digital","Estratégia comercial","CRM e relacionamento com clientes","Inteligência artificial e automação","Social media estratégico","Produção de conteúdo","Roteiros para Reels","Gestão de redes sociais","Conteúdo que gera oportunidades","Apresentação da Rede IMPERE","Podcast como negócio","Construção de autoridade","Como conduzir uma entrevista","SPIN Selling","Objeções comerciais","Apresentação comercial","Networking","Minha proposta de valor","Minha apresentação profissional final"];
+const TL=["O rato roeu a roupa do rei de Roma.","Três pratos de trigo para três tigres tristes.","A aranha arranha a rã, a rã arranha a aranha.","O peito do pé de Pedro é preto.","O sabiá não sabia que o sábio sabia que o sabiá não sabia assobiar.","Num ninho de mafagafos há sete mafagafinhos.","Se o papa papasse papa, seria um papa-papa.","O doce perguntou ao doce qual é o doce mais doce.","Pedro Paulo Pereira Pinto, pobre pintor português, pinta portas por pouco preço.","A vida é uma sucessão de sucessivas sucessões.","Casa suja, chão sujo.","Um tigre, dois tigres, três tigres.","Debaixo da pia tem uma pia pequenina.","O tempo perguntou ao tempo quanto tempo o tempo tem.","Fala, arara loura!"];
+const WORDS=["Autoridade","Seguro","Proteção","Família","Podcast","Marketing","Estratégia","Disciplina","Liderança","Fé","Negociação","Inteligência artificial","Empreendedorismo","Comunicação","Prospecção"];
+const OBJ=["Por que uma empresa precisa de um podcast?","Por que contratar um social media?","Seguro de vida é gasto ou proteção?","Por que investir em marketing?","Por que uma empresa precisa de CRM?","Por que contratar a Rede IMPERE?"];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const EX=[
+{n:'Respiração diafragmática',m:2,o:'Controle do ar e calma antes de falar.',i:['Sente-se ou fique em pé, confortável.','Relaxe os ombros.','Inspire pelo nariz e expire devagar, seguindo o círculo.','Repita por 12 ciclos. Pare se sentir tontura, dor ou desconforto.'],kind:'breath'},
+{n:'Trava-línguas',m:3,o:'Articulação e precisão.',i:['Leia a frase 3 vezes: lenta, natural, mais rápida.','Priorize clareza, não velocidade.','Troque de frase quando quiser.'],kind:'tl'},
+{n:'Fala cronometrada',m:1,o:'Organizar a ideia em 60 segundos.',i:['Responda ao tema abaixo sem parar.','Se travar, repita a última ideia e siga.'],kind:'tema',t:()=>'Explique quem é Moisés Costa e qual valor ele entrega ao mercado.'},
+{n:'Tema surpresa',m:2,o:'Improvisação sem roteiro.',i:['Fale sobre a palavra sorteada por 2 minutos.','Comece com uma definição, depois um exemplo, depois uma conclusão.'],kind:'word'},
+{n:'Grave-se e reveja',m:3,o:'Autoavaliação honesta.',i:['Grave 30 a 60 segundos sobre o tema do dia.','Ouça e preencha a ficha abaixo.'],kind:'rec'},
+{n:'Leitura em voz alta',m:3,o:'Ritmo, pausa e ênfase.',i:['Leia com pausas nas barras (/) e ênfase nas palavras em MAIÚSCULAS.'],kind:'read'},
+{n:'Postura de impacto',m:3,o:'Presença física.',i:['Em pé, pés firmes, ombros relaxados.','Olhe para a câmera ou espelho, use gestos naturais.','Apresente o tema do dia; grave e repita se quiser.'],kind:'tema',t:()=>null},
+{n:'Argumento relâmpago',m:3,o:'Responder objeções com estrutura.',i:['Estruture: posicionamento, justificativa, exemplo, conclusão.','Prepare por 1 minuto e responda em 60 segundos.'],kind:'obj'},
+{n:'Pausas estratégicas',m:3,o:'Impacto da mensagem.',i:['Conte uma situação profissional.','Faça uma pausa de ~2 segundos antes da informação mais importante.'],kind:'tema',t:()=>null},
+{n:'Espelho e emoção',m:2,o:'Expressão e entonação.',i:['Repita a frase com alegria, firmeza e calma (cerca de 40 s cada).'],kind:'emo'},
+{n:'Apresentação de podcast',m:5,o:'Conduzir uma entrevista.',i:['Simule a abertura de um episódio da Rede IMPERE.','Faça 3 perguntas principais e 2 de aprofundamento.','Encerre com chamada para ação.'],kind:'pod'}];
+
+let tab='home',tr=null,tick=null,rec=null;
+const TABS=[['home','Início'],['ora','Oratória'],['met','Metas'],['pro','Projetos'],['con','Conhecimento'],['rot','Rotina']];
+const PROJ=['MS Planeja','Moisés Estrategista Digital','Moisés Social Media','Rede IMPERE'];
+const AREAS=['Comunicação','Profissional','Conhecimento','Espiritual','Saúde','Finanças','Família','Disciplina','Produtividade','Emocional'];
+function radar(){const c=130,r=88,n=AREAS.length;const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+Math.cos(a)*r*v,c+Math.sin(a)*r*v]};
+ const ring=[.25,.5,.75,1].map(v=>`<polygon points="${AREAS.map((_,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="var(--ln)"/>`).join('');
+ const dat=AREAS.map((a,i)=>pt(i,(+S.areas[a]||0)/10).join(',')).join(' ');
+ const lb=AREAS.map((a,i)=>{const [x,y]=pt(i,1.3);return `<text x="${x}" y="${y}" font-size="10" fill="var(--mut)" text-anchor="middle">${a}</text>`}).join('');
+ return `<svg viewBox="-10 0 280 260" style="width:100%;max-width:320px;display:block;margin:auto" role="img" aria-label="Radar de evolução por área">${ring}<polygon points="${dat}" fill="rgba(212,175,55,.35)" stroke="#D4AF37" stroke-width="2"/>${lb}</svg>`}
+function photo(f){if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);S.photo=c.toDataURL('image/jpeg',.8);save();go()};im.src=URL.createObjectURL(f)}
+const av=sz=>`<label class="av" style="width:${sz}px;height:${sz}px" title="Trocar foto">${S.photo?`<img src="${S.photo}" alt="Foto de Moisés">`:'MC'}<input type="file" accept="image/*" hidden onchange="photo(this.files[0])"></label>`;
+const sb=(l,v,t,u)=>{const p=t?Math.min(100,Math.round(v/t*100)):0;return `<div class="card"><div class="mut">${l}</div><div class="num" style="font-size:18px">${v} / ${t}${u||''}</div><div class="bar"><i style="width:${p}%"></i></div><div class="mut" style="font-size:12px">${p}%</div></div>`};
+function home(){
+ const now=new Date(),start=new Date('2027-01-01T00:00:00-03:00'),end=new Date('2028-01-01T00:00:00-03:00');
+ let dia;if(now<start)dia=`<b style="font-size:20px">Preparação</b><div class="mut">faltam ${Math.ceil((start-now)/864e5)} dias para 01 jan. 2027</div>`;
+ else if(now<end){const d=Math.floor((now-start)/864e5)+1;dia=`<b style="font-size:20px">Dia ${String(d).padStart(3,'0')} de 365</b><div class="mut">faltam ${365-d} dias · ${Math.round(d/3.65)}% do ano</div>`}else dia='<b>2027 concluído</b>';
+ const k=todayKey(),bk=S.books.filter(b=>b.tot>0&&b.read>=b.tot).length,ct=(S.goals.find(g=>g.id==4)||{v:0}).v,gd=S.goals.filter(g=>pct(g)>=100).length;
+ const hs=S.habits.map(h=>`<div class="ri ${h.id==2?'g':''}"><button class="chk ${h.log[k]?'on':''}" aria-label="Marcar ${esc(h.n)}" onclick="hab(${h.id})"></button><span class="grow" style="flex:1">${esc(h.n)}</span><span class="mut">${h.m||''} min</span></div>`).join('')||'<div class="mut">Sem hábitos. Adicione em Rotina.</div>';
+ const strip=EX.map((e,i)=>`<div class="${i==0?'c':''}"><b>${i+1}</b>${e.n}<br><span class="mut">${e.m} min</span></div>`).join('');
+ return `<div class="hd"><svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><path d="M2 32V4l9 14 9-14v28M20 32V4l9 14 9-14v28" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linejoin="round"/></svg><div class="logo">MOISÉS <span class="gold">2027</span><small>MINHA MELHOR VERSÃO</small></div></div>
+ <div class="card hero">${av(84)}<div style="flex:1 1 220px"><h1>Olá, Moisés Costa!</h1><div>Estrategista Digital | Seguros | Social Media | Podcast</div><i class="mut">“Disciplina, propósito, conhecimento e execução.”</i></div><div>${dia}</div></div>
+ <div class="st">${sb('Oratória',(mins()/60).toFixed(1),182.5,' h')}${sb('Livros',bk,12)}${sb('Conteúdos',ct,156)}${sb('Metas',gd,S.goals.length)}</div>
+ <div class="cols"><div class="card"><h3>Evolução geral</h3><div id="rd2">${radar()}</div><details><summary class="mut">Avaliar minhas áreas (0 a 10)</summary>${AREAS.map(a=>`<div class="row" style="margin:4px 0"><span class="grow">${a}</span><input type="number" min="0" max="10" step="0.5" style="width:70px" value="${S.areas[a]||''}" aria-label="${a}" onchange="S.areas['${a}']=Math.min(10,Math.max(0,+this.value||0));save();$('#rd2').innerHTML=radar()">`+'</div>').join('')}<div class="mut" style="font-size:12px">Autoavaliação sua. Nenhuma nota é preenchida automaticamente.</div></details></div>
+ <div class="card"><h3>Minha rotina de hoje</h3>${hs}</div>
+ <div class="card"><h3>Meus projetos</h3>${PROJ.map(p=>`<button class="lk" onclick="tab='pro';go()"><span>${p}</span><span class="gold">›</span></button>`).join('')}</div></div>
+ <div class="card"><div class="row"><h3 class="grow">Academia de Oratória · treino diário (30 min)</h3><span>Dia ${dayTopic()+1} de 30</span><button onclick="tab='ass';go()">Ver ciclo</button></div><div class="strip">${strip}</div><div class="row"><button class="pri grow" onclick="tab='ora';go();startTr()">▶ Iniciar treinamento (30 min)</button><button onclick="tab='ass';go()">Assuntos (30 dias)</button><button onclick="exp()">Exportar dados</button></div></div>`}
+function pro(){return `<h1>Projetos</h1><div class="mut">Tarefas de cada frente profissional.</div>${PROJ.map((p,i)=>{const L=S.proj[p]||[];return `<div class="card"><h3>${p}</h3>${L.map(t=>`<div class="row"><button class="chk ${t.d?'on':''}" aria-label="Concluir" onclick="ptog(${i},${t.id})"></button><span class="grow" style="${t.d?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.t)}</span><button class="del" onclick="pdel(${i},${t.id})">Excluir</button></div>`).join('')||'<div class="mut">Nenhuma tarefa ainda.</div>'}<div class="row" style="margin-top:8px"><input class="grow" id="pt${i}" placeholder="Nova tarefa"><button class="pri" onclick="padd(${i})">Adicionar</button></div></div>`}).join('')}`}
+function padd(i){const v=$('#pt'+i).value.trim();if(!v)return;(S.proj[PROJ[i]]=S.proj[PROJ[i]]||[]).push({id:Date.now(),t:v,d:false});save();go()}
+function ptog(i,id){const t=S.proj[PROJ[i]].find(x=>x.id==id);t.d=!t.d;save();go()}
+function pdel(i,id){S.proj[PROJ[i]]=S.proj[PROJ[i]].filter(x=>x.id!=id);save();go()}
+function con(){return `<h1>Conhecimento e leitura</h1><div class="mut">Meta: 12 livros em 2027.</div>${S.books.map(b=>{const p=b.tot?Math.min(100,Math.round(b.read/b.tot*100)):0;return `<div class="card"><div class="row"><b class="grow">${esc(b.t)}</b><button class="del" onclick="bdel(${b.id})">Excluir</button></div><div class="row"><input type="number" min="0" max="${b.tot}" value="${b.read}" style="width:90px" aria-label="Páginas lidas" onchange="bset(${b.id},this.value)"><span class="mut">de ${b.tot} páginas · ${p}%</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')||'<div class="card mut">Nenhum livro. Adicione o primeiro abaixo.</div>'}<div class="card row"><input class="grow" id="bt" placeholder="Título"><input id="bp" type="number" min="1" placeholder="Páginas" style="width:100px"><button class="pri" onclick="badd()">Adicionar</button></div>`}
+function badd(){const t=$('#bt').value.trim(),p=+$('#bp').value;if(!t||!p)return;S.books.push({id:Date.now(),t,tot:p,read:0});save();go()}
+function bset(id,v){const b=S.books.find(x=>x.id==id);b.read=Math.min(b.tot,Math.max(0,+v||0));save();go()}
+function bdel(id){S.books=S.books.filter(x=>x.id!=id);save();go()}
+function days(){const s=new Set();S.sessions.forEach(x=>s.add(x.d));S.habits.forEach(h=>Object.keys(h.log).forEach(k=>h.log[k]&&s.add(k)));return s}
+function streak(){const s=days();let n=0,d=new Date();if(!s.has(todayKey(d)))d.setDate(d.getDate()-1);while(s.has(todayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function mins(){return S.sessions.reduce((a,x)=>a+x.m,0)}
+function pct(g){const v=g.auto==='h'?mins()/60:g.auto==='d'?days().size:g.v;return Math.min(100,Math.round(v/g.t*100))}
+function gval(g){const v=g.auto==='h'?mins()/60:g.auto==='d'?days().size:g.v;return Math.round(v*10)/10}
+function dayTopic(){const n=new Set(S.sessions.map(x=>x.d)).size;return n%30}
+
+function homeOld(){
+ const now=new Date(),y=+todayKey().slice(0,4),k=todayKey(),
+ start=new Date('2027-01-01T00:00:00-03:00'),end=new Date('2028-01-01T00:00:00-03:00');
+ let hero,sub;
+ if(now<start){const d=Math.ceil((start-now)/864e5);hero=d;sub='dias para o início oficial de 2027. Modo preparação: use este tempo para testar e ajustar.'}
+ else if(now<end){const d=Math.floor((now-start)/864e5)+1;hero=d;sub=`de 365 · faltam ${365-d} dias · ${Math.round(d/3.65)}% do ano`}
+ else{hero='✓';sub='2027 concluído'}
+ const h=+new Intl.DateTimeFormat('pt-BR',{hour:'numeric',hour12:false,timeZone:TZ}).format(now);
+ const gr=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const gs=S.goals.filter(g=>g.t>0),gp=gs.length?Math.round(gs.reduce((a,g)=>a+pct(g),0)/gs.length):0;
+ const hd=S.habits.filter(x=>x.log[k]).length;
+ return `<h1>${gr}, Moisés.</h1><div class="mut">${new Intl.DateTimeFormat('pt-BR',{dateStyle:'full',timeZone:TZ}).format(now)} · Disciplina, propósito, conhecimento e execução.</div>
+ <div class="card"><div class="big">${hero}</div><div class="mut">${sub}</div></div>
+ <div class="row"><button class="pri" onclick="tab='ora';go()">Iniciar treinamento</button><button onclick="tab='rot';go()">Meu dia</button></div>
+ <h2>Hoje</h2><div class="grid">
+ <div class="card"><div class="mut">Sequência</div><div class="num">${streak()} dias</div></div>
+ <div class="card"><div class="mut">Horas de oratória</div><div class="num">${(mins()/60).toFixed(1)} h</div></div>
+ <div class="card"><div class="mut">Hábitos hoje</div><div class="num">${hd}/${S.habits.length}</div></div>
+ <div class="card"><div class="mut">Metas (média)</div><div class="num">${gp}%</div><div class="bar"><i style="width:${gp}%"></i></div></div></div>
+ <div class="card"><div class="mut">Próximo treinamento · dia ${dayTopic()+1}</div><h3>${TOPICS[dayTopic()]}</h3><div class="mut">11 exercícios · 30 minutos</div></div>
+ <div class="mut" style="font-size:13px">Seus dados ficam apenas neste navegador. <button onclick="exp()" style="padding:4px 10px;min-height:0">Exportar JSON</button></div>`}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='moises2027-backup.json';a.click()}
+
+function rot(){const k=todayKey();
+ return `<h1>Minha rotina</h1><div class="mut">Marque o que fez hoje. Nem todo hábito precisa ser diário.</div>
+ ${S.habits.length?S.habits.map(h=>{const n=Object.values(h.log).filter(Boolean).length;return `<div class="card row"><button class="chk ${h.log[k]?'on':''}" aria-label="Marcar ${esc(h.n)}" onclick="hab(${h.id})"></button><div class="grow"><b>${esc(h.n)}</b><div class="mut">${n} dias concluídos</div></div><button class="del" onclick="hdel(${h.id})">Excluir</button></div>`}).join(''):'<div class="card mut">Nenhum hábito. Adicione o primeiro abaixo.</div>'}
+ <div class="card row"><input class="grow" id="hn" placeholder="Novo hábito"><button class="pri" onclick="hadd()">Adicionar</button></div>`}
+function hab(id){const h=S.habits.find(x=>x.id==id),k=todayKey();h.log[k]=!h.log[k];save();go()}
+function hdel(id){S.habits=S.habits.filter(x=>x.id!=id);save();go()}
+function hadd(){const v=$('#hn').value.trim();if(!v)return;S.habits.push({id:Date.now(),n:v,log:{}});save();go()}
+
+function ass(){return `<h1>Banco de assuntos</h1><div class="mut">Ciclo de 30 dias. Edite os títulos conforme sua necessidade. Textos-base e roteiros por tema ainda não foram gerados.</div>
+ ${TOPICS.map((t,i)=>`<div class="card row"><b class="gold" style="width:28px">${i+1}</b><input class="grow" value="${esc(t)}" onchange="TOPICS[${i}]=this.value;S.topics=TOPICS;save()"></div>`).join('')}`}
+
+function met(){return `<h1>Metas 2027</h1><div class="mut">Metas editáveis. Horas e dias são calculados pelo seu uso; as demais você atualiza.</div>
+ ${S.goals.map(g=>`<div class="card"><div class="row"><b class="grow">${esc(g.n)}</b><button class="del" onclick="gdel(${g.id})">Excluir</button></div>
+ <div class="row"><span class="num">${gval(g)}</span><span class="mut">de ${g.t} ${esc(g.u)} · ${pct(g)}%</span>${g.auto?'<span class="mut">(automático)</span>':`<button onclick="gadd(${g.id},-1)">−1</button><button onclick="gadd(${g.id},1)">+1</button>`}</div><div class="bar"><i style="width:${pct(g)}%"></i></div></div>`).join('')}
+ <div class="card"><h3>Nova meta</h3><div class="row"><input class="grow" id="gn" placeholder="Nome"><input id="gt" type="number" min="1" placeholder="Valor" style="width:90px"><input id="gu" placeholder="Unidade" style="width:100px"><button class="pri" onclick="gnew()">Criar</button></div></div>`}
+function gadd(id,d){const g=S.goals.find(x=>x.id==id);g.v=Math.max(0,g.v+d);save();go()}
+function gdel(id){S.goals=S.goals.filter(x=>x.id!=id);save();go()}
+function gnew(){const n=$('#gn').value.trim(),t=+$('#gt').value;if(!n||!t)return;S.goals.push({id:Date.now(),n,t,u:$('#gu').value||'un.',v:0});save();go()}
+
+/* ---------- Academia ---------- */
+function ora(){
+ if(!tr)return `<h1>Academia de oratória</h1><div class="mut">11 exercícios guiados · 30 minutos · tema do dia: <b class="gold">${TOPICS[dayTopic()]}</b></div>
+ <div class="card"><div class="step">${EX.map(()=>'<i></i>').join('')}</div>${EX.map((e,i)=>`<div class="row"><span class="mut" style="width:24px">${i+1}</span><span class="grow">${e.n}</span><span class="mut">${e.m} min</span></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="pri" onclick="startTr()">Iniciar treinamento</button><label class="row"><input type="checkbox" id="snd" style="width:auto" checked> aviso sonoro</label></div></div>
+ <div class="mut">${S.sessions.length} treinos concluídos · ${(mins()/60).toFixed(1)} h acumuladas. Gravações não são salvas depois que você fecha a página.</div>`;
+ const e=EX[tr.i],card=exBody(e);
+ const m=Math.floor(tr.left/60),s=tr.left%60;
+ return `<div class="row"><b class="grow">Exercício ${tr.i+1} de ${EX.length}</b><button onclick="endTr()">Sair</button></div>
+ <div class="step">${EX.map((_,i)=>`<i class="${i<tr.i?'d':i==tr.i?'c':''}"></i>`).join('')}</div>
+ <h1>${e.n}</h1><div class="mut">${e.o}</div>
+ <div class="timer" id="tm">${m}:${String(s).padStart(2,'0')}</div>
+ <div class="row" style="justify-content:center"><button class="pri" onclick="toggleT()">${tr.run?'Pausar':'Iniciar'}</button><button onclick="resetT()">Reiniciar</button><button onclick="nextEx(true)">Concluir</button><button onclick="nextEx(false)">Pular</button></div>
+ <div class="card"><ol style="margin:0 0 8px;padding-left:20px">${e.i.map(x=>`<li>${x}</li>`).join('')}</ol>${card}</div>
+ ${['rec','tema','emo'].includes(e.kind)||e.kind==='obj'||e.kind==='word'?recUI():''}`}
+function exBody(e){
+ const c=tr.c;
+ if(e.kind==='breath')return `<div class="orb" id="orb"><span id="bt">—</span></div><div class="row" style="justify-content:center">Inspirar <input id="bi" type="number" min="2" max="10" value="${tr.bi}" style="width:64px" onchange="tr.bi=+this.value"> s · Reter <input id="bh" type="number" min="0" max="10" value="${tr.bh}" style="width:64px" onchange="tr.bh=+this.value"> s · Expirar <input id="bo" type="number" min="2" max="12" value="${tr.bo}" style="width:64px" onchange="tr.bo=+this.value"> s</div><div class="mut" style="text-align:center">Ciclos: <span id="cy">0</span>/12</div>`;
+ if(e.kind==='tl'){c.tl=c.tl||pick(TL);return `<div class="num" style="font-size:20px">“${c.tl}”</div><div class="row"><button onclick="tr.c.tl=pick(TL);go()">Outra frase</button></div>`}
+ if(e.kind==='word'){c.w=c.w||pick(WORDS);return `<div class="num gold">${c.w}</div><button onclick="tr.c.w=pick(WORDS);go()">Sortear outra</button>`}
+ if(e.kind==='obj'){c.o=c.o||pick(OBJ);return `<div class="num" style="font-size:20px">${c.o}</div><button onclick="tr.c.o=pick(OBJ);go()">Outra pergunta</button>`}
+ if(e.kind==='tema'){const t=e.t();return `<div class="num" style="font-size:20px">${t||('Tema do dia: '+TOPICS[dayTopic()])}</div>`}
+ if(e.kind==='emo')return `<div class="num" style="font-size:20px">“Eu ajudo profissionais e empresas a transformar conhecimento em oportunidades.”</div><div class="mut">Alegria · Firmeza · Calma</div>`;
+ if(e.kind==='rec')return `<b>Ficha de avaliação (0 a 10)</b>${['Ritmo','Vícios de linguagem','Clareza','Segurança na voz','Pausas'].map((q,i)=>`<div class="row"><span class="grow">${q}</span><input type="number" min="0" max="10" style="width:64px" value="${(S.day[todayKey()+'q'+i])||''}" onchange="S.day[todayKey()+'q${i}']=this.value;save()"></div>`).join('')}<textarea placeholder="Observações" rows="2" onchange="S.notes[todayKey()]=this.value;save()">${esc(S.notes[todayKey()]||'')}</textarea><div class="mut">Esta é uma autoavaliação, não uma análise automática do áudio.</div>`;
+ if(e.kind==='read')return `<div class="row"><button onclick="tele()">Teleprompter</button></div><div id="rd" style="font-size:20px;line-height:1.7">Proteger uma família / não é pensar na MORTE, / é cuidar da VIDA. // Quando você organiza hoje / o que pode acontecer amanhã, / ganha tranquilidade para viver o PRESENTE.</div><div class="mut">Barras = pausa · MAIÚSCULAS = ênfase. Texto-modelo de exemplo.</div>`;
+ if(e.kind==='pod'){c.g=c.g||{n:pick(['Convidado 1','Convidada 2','Convidado 3']),a:pick(['Varejo','Saúde','Tecnologia','Educação','Construção civil']),t:pick(['Como começou o negócio','Erros e aprendizados','O futuro do setor'])};return `<div><b>${c.g.n}</b> · área: ${c.g.a}<br>Tema: ${c.g.t}</div><div class="mut">Convidado fictício. Faça 3 perguntas principais, 2 de aprofundamento e a chamada para ação.</div>`}
+ return ''}
+function recUI(){return `<div class="card"><div class="row"><button id="rb" onclick="recToggle()">${rec&&rec.state==='recording'?'Parar gravação':'Gravar áudio'}</button><span class="mut" id="rs"></span></div><audio id="ra" controls style="width:100%;margin-top:8px;display:${tr.url?'block':'none'}" ${tr.url?`src="${tr.url}"`:''}></audio></div>`}
+async function recToggle(){
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];rec=new MediaRecorder(st);
+ rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());tr.url=URL.createObjectURL(new Blob(ch));go()};rec.start();$('#rb').textContent='Parar gravação'}
+ catch(err){$('#rs').textContent='Microfone indisponível. Permita o acesso no navegador.'}}
+function startTr(){tr={i:0,left:EX[0].m*60,run:false,c:{},bi:4,bh:0,bo:6,snd:$('#snd').checked,t0:Date.now(),done:0,mins:0};go()}
+function endTr(){clearInterval(tick);tr=null;go()}
+function toggleT(){tr.run=!tr.run;clearInterval(tick);if(tr.run){tr.ph=0;tr.pt=0;tick=setInterval(step,1000)}go()}
+function resetT(){clearInterval(tick);tr.run=false;tr.left=EX[tr.i].m*60;go()}
+function beep(){if(!tr.snd)return;try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();o.stop(a.currentTime+.25)}catch(e){}}
+function step(){tr.left--;const t=$('#tm');
+ if(EX[tr.i].kind==='breath')breathTick();
+ if(tr.left<=0){beep();nextEx(true);return}
+ if(t)t.textContent=Math.floor(tr.left/60)+':'+String(tr.left%60).padStart(2,'0')}
+function breathTick(){const o=$('#orb'),b=$('#bt');if(!o)return;
+ const ph=[['Inspire',tr.bi],['Segure',tr.bh],['Expire',tr.bo]];
+ while(ph[tr.ph][1]<=0)tr.ph=(tr.ph+1)%3;
+ const [nm,len]=ph[tr.ph];tr.pt++;
+ const rem=len-tr.pt+1;b.textContent=nm+' '+rem;
+ o.style.transitionDuration=len+'s';o.style.transform=nm==='Inspire'?'scale(1.5)':nm==='Expire'?'scale(1)':o.style.transform;
+ if(tr.pt>=len){tr.pt=0;tr.ph=(tr.ph+1)%3;if(tr.ph===0){tr.cy=(tr.cy||0)+1;$('#cy').textContent=tr.cy}}}
+function nextEx(done){clearInterval(tick);if(done){tr.done++;tr.mins+=EX[tr.i].m}
+ tr.i++;tr.url=null;if(tr.i>=EX.length){finish();return}
+ tr.left=EX[tr.i].m*60;tr.run=false;tr.cy=0;go()}
+function finish(){const m=tr.mins;if(m>0){S.sessions.push({d:todayKey(),m,ex:tr.done,topic:TOPICS[dayTopic()]});save()}
+ const done=tr.done;tr=null;tab='ora';go();$('#app').insertAdjacentHTML('afterbegin',`<div class="card" style="border-color:var(--ok)"><b>Treino encerrado.</b> ${done} de 11 exercícios concluídos · ${m} minutos registrados.</div>`)}
+function tele(){const r=$('#rd');let y=0;r.style.maxHeight='160px';r.style.overflow='hidden';clearInterval(window.tp);window.tp=setInterval(()=>{r.scrollTop+=1;if(r.scrollTop+160>=r.scrollHeight)clearInterval(window.tp)},40)}
+
+function go(){
+ const f={home,rot,ora,ass,met,pro,con};
+ $('#app').innerHTML=f[tab]();
+ $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="if(!tr||confirm('Sair do treino?')){endTr&&tr&&endTr();tab='${k}';go()}">${l}</button>`).join('');
+ window.scrollTo(0,0)}
+if(S.topics)S.topics.forEach((t,i)=>TOPICS[i]=t);
+go();
+</script>
+<script>
+/* ===== v3: roteiro dos 6 pilares, sem módulos comerciais ===== */
+TABS.length=0;TABS.push(['home','Início'],['rot','Minha rotina'],['bib','Biblioteca'],['evo','Evolução'],['cfg','Config.']);
+const PIL={ora:{n:'Academia de Oratória',m:30,ic:'🎙'},prof:{n:'Conhecimento Profissional',m:20,ic:'💼'},ide:{n:'Identidade Pessoal',m:10,ic:'🧭'},lei:{n:'Leitura e Conhecimento',m:15,ic:'📖'},esp:{n:'Vida Espiritual',m:20,ic:'🙏'},sau:{n:'Saúde e Disciplina',m:0,ic:'💪'}};
+const ESS=['ora','esp','sau'];
+const TRI={'MS Planeja':['Mercado de seguros','Seguro de vida','Seguro automóvel','Seguro residencial','Seguro empresarial','Riscos diversos','Equipamentos','Seguro rural','Seguro pecuário','Grandes riscos','Proteção financeira','Planejamento patrimonial'],'Estrategista Digital':['Fundamentos de marketing','Planejamento estratégico','Posicionamento','Comportamento humano','Inteligência artificial','Automação','Comunicação','Pensamento analítico','Branding','Estratégia de negócios'],'Social Media':['Produção de conteúdo','Redes sociais','Storytelling','Copywriting','Roteiros','Criatividade','Comunicação audiovisual','Marketing de conteúdo','Identidade visual','Análise de conteúdo'],'Podcast e comunicação':['História dos podcasts','Formatos de entrevistas','Técnicas de apresentação','Escuta ativa','Formulação de perguntas','Improvisação','Comunicação diante das câmeras','Produção audiovisual','Pesquisa de assuntos','Condução de conversas']};
+const IDP=['Identifique uma habilidade que preciso desenvolver.','Reflita sobre uma situação difícil.','Registre como reagi emocionalmente hoje.','Quais comportamentos desejo melhorar?','Descreva meus valores.','Avalie uma decisão recente.','Reflita sobre meu propósito.','Defina uma ação prática de melhoria.'];
+const LQ=['O que aprendi?','Qual foi a ideia principal?','Como posso aplicar esse conhecimento?','Quais palavras novas encontrei?','Como explicaria esse assunto para outra pessoa?'];
+const REF=['Constância vale mais que intensidade.','Comunicar bem é pensar com clareza em voz alta.','Hoje você não precisa ser perfeito, precisa estar presente.','Conhecimento só vira capacidade quando é praticado.','Pequenos treinos diários constroem grandes transformações.','Ouvir bem também é uma forma de falar bem.','Um dia difícil não apaga o caminho percorrido: retome.'];
+['Quem é Moisés Costa?','Minha trajetória pessoal e profissional','Meu propósito de vida','Minhas habilidades e competências','Minha visão de futuro','Proteção familiar','A importância do seguro de vida','Planejamento financeiro','Proteção patrimonial','Planejamento sucessório','Pensamento estratégico','Posicionamento digital','Comportamento do consumidor','Comunicação e relacionamento humano','Inteligência artificial e automação','Social media estratégico','Produção de conteúdo','Storytelling','Comunicação nas redes sociais','Criatividade e conhecimento','O universo dos podcasts','A importância da comunicação','Construção de autoridade pelo conhecimento','Como conduzir uma entrevista','Escuta ativa','Pensamento crítico','Inteligência emocional','Liderança e relacionamentos','Minha identidade e meus valores','Minha evolução como comunicador'].forEach((t,i)=>{if(!S.v3)TOPICS[i]=t});
+OBJ.length=0;OBJ.push('Qual a importância do planejamento financeiro?','Como a inteligência artificial transforma a comunicação?','Qual a diferença entre publicar conteúdo e comunicar conhecimento?','Por que a escuta ativa é importante?','Como um podcast pode contribuir para a educação?');
+WORDS.length=0;WORDS.push('Disciplina','Liderança','Fé','Comunicação','Marketing','Seguros','Proteção','Inteligência artificial','Criatividade','Estratégia','Podcast','Família','Conhecimento','Propósito','Autoconfiança');
+TL.push('O pinto pia, a pia pinga, o pinto pinga e a pia pia.','A grande pomba pousa, a pomba grande voa.','Fabrício foi fabricar um fabuloso fubá.','Cinco coelhos comeram cinco cenouras.','A rua de paralelepípedos é toda paralelepipedada.','Lagarto limpo, lagarta suja.','O bode barbudo bebeu bem a boa bebida.','Brava brisa brinca na braseira.','Bola branca, bula preta; bula branca, bola preta.','O padre Pedro pregava pregos pretos.','Quico, o quati, quase quebrou a quina da quadra.','Sapo sabido salta sobre o sapé sem sede.','Um sapo dentro do saco, o saco com o sapo dentro.','A sábia não sabia que o sábio sabia.','Guerra e Gurgel gargarejam grandes gargalhadas.','A fada Fátima fez um feitiço fascinante.','Vi uma vaca valente voar vagarosamente.','Luzia lustrava o lustre listrado da sala.','Dona Dedé dedetizou o dedal do doido.','Júlia jura que a jarra já está na janela.','Zeca zangou-se com o zum-zum do zangão.','O queijo quente caiu quase na cuca do Quico.','Chico chupou chiclete e chiou com o chuveiro.','O tecelão tece o tecido do teto tão tarde.','A dama da dança dedicou dois dias a dançar.','Nenê namora a nora do nono Nino.','Vera varre a varanda vazia.','A boba babou a baba da babá.','Mamãe me mandou mimar a menina Marina.','Rita Rosa rasgou a roupa roxa.','Tatá tatuou a tartaruga tímida.','Fátima feriu o filho do fiscal na fila.','Tia Tati tricotou três toucas tortas.','Zazá zarpou zangada, zanzando pelo zoológico.','Dois doces dividem doze dados dourados.');
+EX[2].t=()=>'Quem é Moisés Costa e quais conhecimentos fazem parte da sua identidade profissional?';
+if(!S.v3){S.goals=[{id:1,n:'Dias de acompanhamento',u:'dias',t:365,v:0,auto:'d'},{id:2,n:'Horas de oratória',u:'h',t:182.5,v:0,auto:'h'},{id:3,n:'Gravações de prática',u:'grav.',t:365,v:0,auto:'r'},{id:4,n:'Livros concluídos',u:'livros',t:12,v:0,auto:'b'},{id:5,n:'Ciclos de desenvolvimento de 30 dias',u:'ciclos',t:12,v:0,auto:'c'},{id:6,n:'Revisões semanais',u:'rev.',t:52,v:0},{id:7,n:'Avaliações mensais',u:'aval.',t:12,v:0},{id:8,n:'Avaliações trimestrais',u:'aval.',t:4,v:0},{id:9,n:'Avaliação anual',u:'aval.',t:1,v:0}];
+ S.topics=TOPICS.slice();S.pil={};S.diary={};S.stud={};S.recN=0;S.mode='completa';S.name='Moisés';S.lib=[{id:1,t:'Respiração e voz — Lígia Bilharquide (busca no YouTube, não é um vídeo)',a:'Lígia Bilharquide',cat:'Oratória',link:'https://www.youtube.com/results?search_query=Ligia+Bilharquide+respiracao+voz+exercicios',st:'Aguardando validação',fav:false},{id:2,t:'Clareza e raciocínio — Isabella Mori',a:'Isabella Mori',cat:'Oratória',link:'https://www.youtube.com/watch?v=hrmvqzScp44',st:'Aguardando validação',fav:false},{id:3,t:'Segurança e presença — Clube da Fala',a:'Clube da Fala',cat:'Oratória',link:'https://www.youtube.com/watch?v=K-5y1249ILw',st:'Aguardando validação',fav:false},{id:4,t:'Comunicação em vídeo e apresentações',a:'',cat:'Oratória',link:'https://www.youtube.com/watch?v=hrmvqzScp44&t=1980s',st:'Aguardando validação',fav:false}];S.v3=1;save()}
+const CATS=['Oratória','Conhecimento profissional','Identidade pessoal','Leitura','Espiritualidade','Saúde e disciplina'];
+const per=k=>todayKey()<'2027-01-01'?k<'2027-01-01':k>='2027-01-01';
+const ss=()=>S.sessions.filter(x=>per(x.d));
+function mins(){return ss().reduce((a,x)=>a+x.m,0)}
+function dayTopic(){return new Set(ss().map(x=>x.d)).size%30}
+function days(){const s=new Set();ss().forEach(x=>s.add(x.d));S.habits.forEach(h=>Object.keys(h.log).forEach(k=>h.log[k]&&per(k)&&s.add(k)));Object.values(S.pil).forEach(o=>Object.keys(o).forEach(k=>o[k]&&per(k)&&s.add(k)));return s}
+function best(){const a=[...days()].sort();let b=0,c=0,p=null;a.forEach(k=>{const d=new Date(k+'T12:00:00');c=p&&Math.round((d-p)/864e5)===1?c+1:1;p=d;b=Math.max(b,c)});return b}
+function gval(g){const a=g.auto;const v=a==='h'?mins()/60:a==='d'?days().size:a==='r'?S.recN:a==='b'?S.books.filter(b=>b.tot>0&&b.read>=b.tot).length:a==='c'?Math.floor(ss().length/30):g.v;return Math.round(v*10)/10}
+function pct(g){return g.t>0?Math.min(100,Math.round(gval(g)/g.t*100)):0}
+function doneToday(k){const t=todayKey();if(k==='ora')return S.sessions.some(x=>x.d==t);if(k==='sau')return S.habits.some(h=>h.log[t]);return !!(S.pil[k]&&S.pil[k][t])}
+function prog(k){if(k==='sau'){const n=S.habits.length,d=S.habits.filter(h=>h.log[todayKey()]).length;return n?Math.round(d/n*100):0}return doneToday(k)?100:0}
+function todayAct(k){if(k==='ora')return TOPICS[dayTopic()];if(k==='prof'){const l=Object.values(TRI).flat().find(x=>!S.stud[x]);return l||'Todas as aulas estudadas'}if(k==='ide')return IDP[Math.floor(new Date()/864e5)%8];if(k==='lei'){const b=S.books.find(b=>b.read<b.tot);return b?'Ler: '+b.t:'Cadastre um livro'}if(k==='esp')return 'Leitura bíblica, oração e gratidão';return S.habits.filter(h=>h.log[todayKey()]).length+' de '+S.habits.length+' hábitos'}
+function opn(k){tab=k==='ora'?'ora':'p_'+k;go()}
+function mark(k){const t=todayKey();S.pil[k]=S.pil[k]||{};S.pil[k][t]=!S.pil[k][t];save();go()}
+function home(){const now=new Date(),start=new Date('2027-01-01T00:00:00-03:00'),end=new Date('2028-01-01T00:00:00-03:00');let dj,lf;
+ if(now<start){dj='Preparação';lf=Math.ceil((start-now)/864e5)+' dias para 1º jan. 2027'}else if(now<end){const d=Math.floor((now-start)/864e5)+1;dj='Dia '+d+' de 365';lf=(365-d)+' dias restantes em 2027'}else{dj='2027 concluído';lf=''}
+ const keys=S.mode==='essencial'?ESS:Object.keys(PIL),dn=keys.filter(doneToday).length,nx=keys.find(x=>!doneToday(x));
+ const h=+new Intl.DateTimeFormat('pt-BR',{hour:'numeric',hour12:false,timeZone:TZ}).format(now),gr=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ return `<div class="hd">${av(44)}<div class="logo">MOISÉS <span class="gold">2027</span><small>MINHA MELHOR VERSÃO</small></div></div>
+ <h1>${gr}, ${esc(S.name||'Moisés')}.</h1><div class="mut">${new Intl.DateTimeFormat('pt-BR',{dateStyle:'full',timeZone:TZ}).format(now)}</div>
+ <div class="card hero"><div style="flex:1 1 200px"><div class="big" style="font-size:40px">${dj}</div><div class="mut">${lf}</div></div><div><b>${Math.round(dn/keys.length*100)}%</b> da rotina hoje<br><b>${streak()}</b> dias de sequência</div></div>
+ <button class="pri" style="width:100%;margin:6px 0" onclick="${nx?`opn('${nx}')`:`tab='fim';go()`}">${nx?'Iniciar meu dia':'Encerrar meu dia'}</button>
+ <div class="mut" style="margin:8px 0"><i>“${REF[Math.floor((now-new Date(now.getFullYear(),0,0))/864e5)%REF.length]}”</i></div>
+ <div class="cols">${keys.map(k=>{const P=PIL[k],d=doneToday(k),p=prog(k);return `<button class="card" style="text-align:left;margin:0" onclick="opn('${k}')"><div class="row"><span style="font-size:22px">${P.ic}</span><b class="grow">${P.n}</b><span style="color:${d?'var(--ok)':'var(--mut)'}">${d?'✓ feito':'a fazer'}</span></div><div class="mut" style="margin-top:6px">Hoje: ${esc(todayAct(k))}</div><div class="mut">${P.m?P.m+' min':'hábitos diários'}</div><div class="bar"><i style="width:${p}%"></i></div></button>`}).join('')}</div>`}
+function habitsHTML(){const k=todayKey();return (S.habits.map(h=>{const n=Object.values(h.log).filter(Boolean).length;return `<div class="card row"><button class="chk ${h.log[k]?'on':''}" aria-label="Marcar ${esc(h.n)}" onclick="hab(${h.id})"></button><div class="grow"><b>${esc(h.n)}</b><div class="mut">${n} dias concluídos</div></div><button class="del" onclick="hdel(${h.id})">Excluir</button></div>`}).join('')||'<div class="card mut">Nenhum hábito.</div>')+`<div class="card row"><input class="grow" id="hn" placeholder="Novo hábito"><button class="pri" onclick="hadd()">Adicionar</button></div>`}
+function rot(){const L=(t,a)=>`<div class="card"><b>${t}</b><div class="row" style="margin-top:6px">${a.map(k=>`<button onclick="opn('${k}')">${PIL[k].ic} ${PIL[k].n}</button>`).join('')}</div></div>`;
+ return `<h1>Minha rotina</h1><div class="row"><button class="${S.mode==='completa'?'pri':''}" onclick="S.mode='completa';save();go()">Rotina completa</button><button class="${S.mode==='essencial'?'pri':''}" onclick="S.mode='essencial';save();go()">Rotina essencial</button></div><div class="mut">A essencial (oratória, espiritual e saúde) é para dias corridos. Não é fracasso.</div>
+ ${L('Manhã',['esp'])}${L('Ao longo do dia',['sau','lei'])}${L('Noite',S.mode==='essencial'?['ora']:['ora','prof','ide'])}<div class="row"><button class="pri" onclick="tab='fim';go()">Encerrar meu dia</button></div><h2>Hábitos</h2>${habitsHTML()}`}
+const FQ=['O que aprendi hoje?','Qual foi minha maior dificuldade?','Em que aspecto evoluí?','O que preciso melhorar?','Pelo que sou grato?','Qual será minha prioridade amanhã?'];
+function fim(){const t=todayKey(),d=S.diary[t]||[];const old=Object.keys(S.diary).sort().reverse().slice(0,5);
+ return `<h1>Encerrar meu dia</h1>${FQ.map((q,i)=>`<div class="card"><label><b>${q}</b><textarea id="fq${i}" rows="2">${esc(d[i]||'')}</textarea></label></div>`).join('')}<button class="pri" onclick="S.diary[todayKey()]=FQ.map((_,i)=>$('#fq'+i).value);save();tab='home';go()">Salvar no diário</button><h2>Diário recente</h2>${old.map(k=>`<div class="card"><b>${k}</b><div class="mut">${esc((S.diary[k]||[]).filter(Boolean).join(' · ')).slice(0,240)}</div></div>`).join('')||'<div class="mut">Nenhum registro ainda.</div>'}`}
+function pil(k){const P=PIL[k],t=todayKey(),dn=doneToday(k);const ta=(id,ph,r)=>`<label class="mut">${ph}<textarea rows="${r||3}" onchange="S.notes['${k}${t}${id}']=this.value;save()">${esc(S.notes[k+t+id]||'')}</textarea></label>`;let b='';
+ if(k==='prof')b=`<div class="card"><b>Hoje: ${esc(todayAct(k))}</b><div class="mut">Estude, escreva o que aprendeu e explique em voz alta. Foco em conhecimento.</div>${ta('a','O que aprendi',4)}${ta('b','Como aplico isso na oratória?',2)}</div>`+Object.entries(TRI).map(([n,L])=>`<div class="card"><h3>${n}</h3>${L.map(x=>`<label class="row" style="margin:4px 0"><input type="checkbox" style="width:auto" ${S.stud[x]?'checked':''} onchange="S.stud['${x}']=this.checked;save()"><span>${x}</span></label>`).join('')}</div>`).join('');
+ if(k==='ide')b=`<div class="card"><b>${todayAct(k)}</b>${ta('a','Minha reflexão',5)}${ta('b','Ação prática de melhoria',2)}<div class="mut" style="font-size:12px">Reflexão pessoal, não é teste psicológico.</div></div>`;
+ if(k==='lei')b=`<div class="card">${LQ.map((q,i)=>ta('q'+i,q,2)).join('')}</div>`+con();
+ if(k==='esp')b=`<div class="card">${ta('a','Passagem lida (referência)',1)}${ta('b','Reflexão e aplicação',3)}${ta('c','Oração e gratidão',3)}${ta('d','Pedidos de oração',2)}<div class="mut" style="font-size:12px">Escreva as passagens você mesmo ou consulte sua Bíblia. O app não gera versículos.</div></div>`;
+ if(k==='sau')b=`<div class="mut">Registre só o que fizer sentido para você. Sem diagnósticos.</div>`+habitsHTML();
+ return `<div class="row"><button onclick="tab='home';go()">‹ Início</button></div><h1>${P.ic} ${P.n}</h1><div class="mut">${P.m?P.m+' min · ajustável':''}</div>${b}${k==='sau'?'':`<button class="pri" onclick="mark('${k}')">${dn?'Desmarcar hoje':'Concluir hoje'}</button>`}`}
+const _eb=exBody;exBody=function(e){if(e.kind==='emo')return `<div class="num" style="font-size:20px">“Estou desenvolvendo minha capacidade de comunicar conhecimento com clareza, segurança e propósito.”</div><div class="mut">Alegria · Firmeza · Calma</div>`;return _eb(e)};
+const _o=ora;ora=function(){return _o()+(tr?'':`<div class="row" style="margin-top:10px"><button onclick="tab='ass';go()">Banco de assuntos (30 dias)</button></div>`)};
+const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('m27',1);q.onupgradeneeded=()=>q.result.createObjectStore('rec',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=j});
+async function idbPut(o){const d=await idb();d.transaction('rec','readwrite').objectStore('rec').put(o)}
+async function idbAll(){try{const d=await idb();return await new Promise(r=>{const q=d.transaction('rec').objectStore('rec').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])})}catch(e){return[]}}
+async function idbDel(id){const d=await idb();d.transaction('rec','readwrite').objectStore('rec').delete(id)}
+async function recToggle(){if(rec&&rec.state==='recording'){rec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[],t0=Date.now(),ex=EX[tr.i].n;rec=new MediaRecorder(st);rec.ondataavailable=e=>ch.push(e.data);
+ rec.onstop=async()=>{st.getTracks().forEach(x=>x.stop());const blob=new Blob(ch,{type:rec.mimeType});tr.url=URL.createObjectURL(blob);try{await idbPut({id:Date.now(),d:todayKey(),ex,theme:TOPICS[dayTopic()],sec:Math.round((Date.now()-t0)/1000),blob});S.recN++;save()}catch(e){}go()};rec.start();$('#rb').textContent='Parar gravação'}catch(err){$('#rs').textContent='Microfone indisponível. Permita o acesso no navegador.'}}
+async function loadRecs(){const L=await idbAll(),el=$('#recs');if(!el)return;el.innerHTML=L.sort((a,b)=>b.id-a.id).map(r=>`<div class="card"><b>${r.d}</b> · ${esc(r.ex)} · ${r.sec}s<div class="mut">Tema: ${esc(r.theme)}</div><audio controls style="width:100%" src="${URL.createObjectURL(r.blob)}"></audio><button class="del" onclick="if(confirm('Excluir gravação?'))idbDel(${r.id}).then(loadRecs)">Excluir</button></div>`).join('')||'<div class="mut">Nenhuma gravação ainda. Grave durante o treino.</div>'}
+function bib(){return `<h1>Biblioteca</h1><div class="mut">Os links abaixo são referências suas e ainda não foram verificados. Altere o status depois de conferir cada um.</div>${S.lib.map(m=>`<div class="card"><div class="row"><b class="grow">${esc(m.t)}</b><button aria-label="Favoritar" onclick="lf(${m.id})">${m.fav?'★':'☆'}</button></div><div class="mut">${esc(m.cat)}${m.a?' · '+esc(m.a):''}</div><div class="row" style="margin-top:6px"><a class="gold" href="${esc(m.link)}" target="_blank" rel="noopener">Abrir link</a><select style="width:auto" aria-label="Status" onchange="lst(${m.id},this.value)">${['Aguardando validação','Validado','Indisponível'].map(s=>`<option ${s==m.st?'selected':''}>${s}</option>`).join('')}</select><button onclick="led(${m.id})">Editar link</button><button class="del" onclick="if(confirm('Excluir material?'))ldel(${m.id})">Excluir</button></div></div>`).join('')}
+ <div class="card"><h3>Novo material</h3><div class="row"><input class="grow" id="lt" placeholder="Título"><input class="grow" id="ll" placeholder="Link"><select id="lc" style="width:auto">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><button class="pri" onclick="ladd()">Adicionar</button></div></div><h2>Minhas gravações</h2><div id="recs" class="mut">Carregando…</div>`}
+function lf(id){const m=S.lib.find(x=>x.id==id);m.fav=!m.fav;save();go()}
+function lst(id,v){S.lib.find(x=>x.id==id).st=v;save()}
+function led(id){const m=S.lib.find(x=>x.id==id),v=prompt('Novo link',m.link);if(v){m.link=v;m.st='Aguardando validação';save();go()}}
+function ldel(id){S.lib=S.lib.filter(x=>x.id!=id);save();go()}
+function ladd(){const t=$('#lt').value.trim(),l=$('#ll').value.trim();if(!t||!/^https?:\/\//.test(l))return alert('Informe título e link começando com http.');S.lib.push({id:Date.now(),t,a:'',cat:$('#lc').value,link:l,st:'Aguardando validação',fav:false});save();go()}
+function evo(){const hc=S.habits.reduce((a,h)=>a+Object.keys(h.log).filter(k=>h.log[k]&&per(k)).length,0),pg=S.books.reduce((a,b)=>a+b.read,0),bk=S.books.filter(b=>b.tot>0&&b.read>=b.tot).length;
+ const N=8,w=Array(N).fill(0),td=new Date(todayKey()+'T12:00:00');ss().forEach(x=>{const i=Math.floor((td-new Date(x.d+'T12:00:00'))/6048e5);if(i>=0&&i<N)w[N-1-i]+=x.m});const mx=Math.max(1,...w);
+ const c=(l,v)=>`<div class="card"><div class="mut">${l}</div><div class="num">${v}</div></div>`;
+ return `<h1>Evolução</h1><div class="mut">${todayKey()<'2027-01-01'?'Período: preparação':'Período: oficial 2027'}. Todos os números vêm dos seus registros.</div><div class="grid" style="margin-top:8px">${c('Dias com atividade',days().size)}${c('Horas de oratória',(mins()/60).toFixed(1))}${c('Treinos concluídos',ss().length)}${c('Gravações',S.recN)}${c('Livros concluídos',bk)}${c('Páginas lidas',pg)}${c('Hábitos cumpridos',hc)}${c('Sequência / melhor',streak()+' / '+best())}</div>
+ <div class="card"><b>Minutos de oratória por semana (8 semanas)</b><div style="display:flex;align-items:flex-end;gap:6px;height:100px;margin-top:8px">${w.map(v=>`<div title="${v} min" style="flex:1;background:var(--gold);border-radius:4px 4px 0 0;height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div><div class="mut" style="font-size:12px">Mais antiga à esquerda · maior valor: ${mx>1?mx:0} min</div></div>${met()}`}
+function cfg(){return `<h1>Configurações</h1><div class="card"><label>Nome<input id="cn" value="${esc(S.name||'')}" onchange="S.name=this.value;save()"></label><div class="row" style="margin-top:8px">${av(56)}<span class="mut">Toque na foto para trocar</span></div></div>
+ <div class="card"><h3>Backup</h3><div class="mut">Seus dados ficam só neste navegador. Limpar os dados do navegador apaga tudo. O backup JSON não inclui as gravações de áudio.</div><div class="row" style="margin-top:8px"><button class="pri" onclick="exp()">Exportar backup</button><label class="row"><button onclick="this.nextElementSibling.click()">Importar backup</button><input type="file" accept="application/json" hidden onchange="imp(this.files[0])"></label></div></div>
+ <div class="card"><button class="del" onclick="if(confirm('Apagar todos os dados deste navegador?')){localStorage.removeItem(KEY);location.reload()}">Apagar todos os dados</button></div>`}
+function imp(f){if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.habits||!o.goals)throw 0;Object.assign(S,o);save();location.reload()}catch(e){alert('Arquivo de backup inválido.')}})}
+function go(){const f={home,rot,ora,ass,bib,evo,cfg,fim,met,con};
+ $('#app').innerHTML=tab.startsWith('p_')?pil(tab.slice(2)):f[tab]();
+ $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="if(!tr||confirm('Sair do treino?')){endTr&&tr&&endTr();tab='${k}';go()}">${l}</button>`).join('');
+ if(tab==='bib')loadRecs();window.scrollTo(0,0)}
+go();
+</script></body></html>
